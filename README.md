@@ -99,13 +99,10 @@ Synology / QNAP system folders `@eaDir`, `#recycle`, `#snapshot`, `@Recycle`, `@
 
 1. Download **`SpeedMerge-x.y.z.dmg`** from the [latest release](https://github.com/bytePatrol/SpeedMerge/releases/latest).
 2. Open it and drag **SpeedMerge** into **Applications**.
-3. The first time you open it, **right-click the app → Open → Open**. The app is ad-hoc signed and not notarized by
-   Apple, so Gatekeeper asks once. Alternatively, run:
-   ```sh
-   xattr -dr com.apple.quarantine /Applications/SpeedMerge.app
-   ```
+3. Open **SpeedMerge** from **Applications**.
 
-Requires macOS 14 Sonoma or later and runs natively on Apple silicon and Intel Macs.
+SpeedMerge 1.0.1 and later are signed with Developer ID and notarized by Apple. Requires macOS 14 Sonoma or later
+and runs natively on Apple silicon and Intel Macs.
 
 ## Usage
 
