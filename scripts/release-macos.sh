@@ -38,9 +38,21 @@ lock="$(getconf DARWIN_USER_TEMP_DIR)/com.bytepatrol.SpeedMerge-$version.release
 mkdir "$lock" || fail "Another release may be running. Check the lock at $lock."
 work=
 mount=
+
+detach_image() {
+  local delay
+  for delay in 1 2 4; do
+    if hdiutil detach "$mount"; then
+      return 0
+    fi
+    sleep "$delay"
+  done
+  hdiutil detach "$mount"
+}
+
 cleanup() {
   if [[ -n "$mount" ]]; then
-    hdiutil detach "$mount" || return 1
+    detach_image || return 1
   fi
   if [[ -n "$work" ]]; then
     rm -rf "$work"
@@ -217,7 +229,10 @@ mount="$work/mount"
 [[ "$(readlink "$mount/Applications")" == /Applications ]] || fail "Missing Applications link in image"
 verify_app "$mount/SpeedMerge.app"
 smoke_test "$mount/SpeedMerge.app"
-hdiutil detach "$mount"
+if ! detach_image; then
+  trap - EXIT
+  fail "Could not eject $mount after retries. Leaving the staging directory and lock for manual cleanup."
+fi
 mount=
 
 ditto -x -k "$zip" "$work/download"
